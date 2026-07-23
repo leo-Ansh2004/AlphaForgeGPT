@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "name": "Liquid Equity Mean Reversion",
+    "description": "Buys short-term oversold equities and exits after normalization.",
+    "research_hypothesis": "Extreme short-horizon deviations may mean revert in liquid equities.",
+    "tags": ["mean-reversion"],
+    "blueprint_version": "1.0.0"
+  },
+  "trading_universe": {
+    "asset_class": "equities",
+    "region": "north_america",
+    "explicit_symbols": [],
+    "index_based_universe": "Russell 1000",
+    "sector": null,
+    "position_mode": "long_only",
+    "minimum_price": 10.0,
+    "minimum_average_daily_volume": 2000000.0
+  },
+  "signal_definitions": [
+    {"signal_id": "rsi_14", "canonical_name": "rsi", "category": "technical", "parameters": {"period": 14}},
+    {"signal_id": "zscore_20", "canonical_name": "z_score", "category": "technical", "parameters": {"period": 20}}
+  ],
+  "entry_rules": {
+    "condition_type": "group",
+    "operator": "all",
+    "conditions": [
+      {"condition_type": "signal_value", "signal_id": "rsi_14", "operator": "less_than", "value": 30.0},
+      {
+        "condition_type": "group",
+        "operator": "any",
+        "conditions": [
+          {"condition_type": "signal_value", "signal_id": "zscore_20", "operator": "less_than", "value": -2.0},
+          {"condition_type": "signal_comparison", "left_signal_id": "rsi_14", "operator": "crosses_above", "right_signal_id": "zscore_20"}
+        ]
+      }
+    ]
+  },
+  "exit_rules": {
+    "condition_type": "group",
+    "operator": "any",
+    "conditions": [
+      {"condition_type": "signal_value", "signal_id": "zscore_20", "operator": "greater_than_or_equal", "value": 0.0},
+      {"condition_type": "holding_period", "operator": "greater_than_or_equal", "bars": 10}
+    ]
+  },
+  "portfolio_rules": {
+    "weighting_method": "inverse_volatility",
+    "maximum_positions": 10,
+    "maximum_position_weight": 0.1,
+    "cash_buffer": 0.05,
+    "gross_exposure": 0.95,
+    "net_exposure": 0.95
+  },
+  "risk_rules": {"stop_loss": 0.08, "maximum_holding_period": 10, "per_position_risk_limit": 0.01},
+  "execution_rules": {
+    "bar_frequency": "daily",
+    "rebalance_frequency": "daily",
+    "signal_delay_bars": 1,
+    "commission_basis_points": 1.0,
+    "slippage_basis_points": 4.0,
+    "minimum_trade_value": 500.0
+  }
+}
