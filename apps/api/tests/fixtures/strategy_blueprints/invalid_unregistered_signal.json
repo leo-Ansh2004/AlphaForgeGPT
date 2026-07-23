@@ -1,0 +1,10 @@
+{
+  "metadata": {"name": "Unknown Signal", "description": "Invalid registry fixture.", "research_hypothesis": "Used to verify allow-list enforcement.", "blueprint_version": "1.0.0"},
+  "trading_universe": {"asset_class": "equities", "region": "north_america", "index_based_universe": "S&P 500", "position_mode": "long_only"},
+  "signal_definitions": [{"signal_id": "mystery", "canonical_name": "future_returns", "parameters": {"period": 20}}],
+  "entry_rules": {"condition_type": "group", "operator": "all", "conditions": [{"condition_type": "signal_value", "signal_id": "mystery", "operator": "greater_than", "value": 0.0}]},
+  "exit_rules": {"condition_type": "group", "operator": "any", "conditions": [{"condition_type": "signal_value", "signal_id": "mystery", "operator": "less_than", "value": 0.0}]},
+  "portfolio_rules": {"weighting_method": "equal", "maximum_positions": 10, "maximum_position_weight": 0.1},
+  "risk_rules": {},
+  "execution_rules": {"bar_frequency": "daily", "rebalance_frequency": "monthly"}
+}

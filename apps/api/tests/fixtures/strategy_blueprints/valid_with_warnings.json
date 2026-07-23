@@ -1,0 +1,10 @@
+{
+  "metadata": {"name": "Warning Demonstration", "description": "Executable Blueprint with intentionally risky assumptions.", "research_hypothesis": "Warnings should remain visible without making the schema invalid.", "tags": ["warning-fixture"], "blueprint_version": "1.0.0"},
+  "trading_universe": {"asset_class": "equities", "region": "north_america", "explicit_symbols": ["AAPL", "MSFT", "NVDA"], "position_mode": "long_short"},
+  "signal_definitions": [{"signal_id": "rsi_2", "canonical_name": "rsi", "parameters": {"period": 2}}],
+  "entry_rules": {"condition_type": "group", "operator": "all", "conditions": [{"condition_type": "signal_value", "signal_id": "rsi_2", "operator": "less_than", "value": 10.0}]},
+  "exit_rules": {"condition_type": "group", "operator": "any", "conditions": [{"condition_type": "signal_value", "signal_id": "rsi_2", "operator": "greater_than", "value": 90.0}]},
+  "portfolio_rules": {"weighting_method": "signal", "maximum_positions": 3, "maximum_position_weight": 0.5, "cash_buffer": 0.0, "gross_exposure": 2.0, "net_exposure": 0.0},
+  "risk_rules": {},
+  "execution_rules": {"bar_frequency": "daily", "rebalance_frequency": "daily", "signal_delay_bars": 0, "commission_basis_points": 0.0, "slippage_basis_points": 0.0, "minimum_trade_value": 0.0}
+}
