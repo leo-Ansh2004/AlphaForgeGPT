@@ -21,7 +21,7 @@ export default function Home() {
           Research. Test. Verify.
         </p>
         <Link
-          href="#strategy-lab"
+          href="/strategy-lab"
           className="mt-10 inline-flex rounded-full border border-emerald-300/40 bg-emerald-300 px-6 py-3 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
         >
           Enter Strategy Lab
