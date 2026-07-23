@@ -1,0 +1,10 @@
+{
+  "metadata": {"name": "Missing Reference", "description": "Invalid reference fixture.", "research_hypothesis": "Used to verify reference validation.", "blueprint_version": "1.0.0"},
+  "trading_universe": {"asset_class": "equities", "region": "north_america", "index_based_universe": "S&P 500", "position_mode": "long_only", "minimum_price": 5.0, "minimum_average_daily_volume": 1000000.0},
+  "signal_definitions": [{"signal_id": "sma_20", "canonical_name": "sma", "parameters": {"period": 20}}],
+  "entry_rules": {"condition_type": "group", "operator": "all", "conditions": [{"condition_type": "signal_value", "signal_id": "missing_signal", "operator": "greater_than", "value": 0.0}]},
+  "exit_rules": {"condition_type": "group", "operator": "any", "conditions": [{"condition_type": "signal_value", "signal_id": "sma_20", "operator": "less_than", "value": 0.0}]},
+  "portfolio_rules": {"weighting_method": "equal", "maximum_positions": 10, "maximum_position_weight": 0.1, "gross_exposure": 1.0, "net_exposure": 1.0},
+  "risk_rules": {},
+  "execution_rules": {"bar_frequency": "daily", "rebalance_frequency": "monthly", "signal_delay_bars": 1, "commission_basis_points": 1.0, "slippage_basis_points": 3.0, "minimum_trade_value": 0.0}
+}

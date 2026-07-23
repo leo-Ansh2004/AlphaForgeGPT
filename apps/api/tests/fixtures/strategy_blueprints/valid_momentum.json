@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "name": "Large-Cap Momentum",
+    "description": "Ranks liquid large-cap equities by medium-term momentum.",
+    "research_hypothesis": "Persistent relative strength may continue after a one-bar implementation delay.",
+    "tags": ["momentum", "large-cap"],
+    "blueprint_version": "1.0.0"
+  },
+  "trading_universe": {
+    "asset_class": "equities",
+    "region": "north_america",
+    "explicit_symbols": [],
+    "index_based_universe": "S&P 500",
+    "sector": null,
+    "position_mode": "long_only",
+    "minimum_price": 5.0,
+    "minimum_average_daily_volume": 1000000.0
+  },
+  "signal_definitions": [
+    {
+      "signal_id": "momentum_126",
+      "canonical_name": "momentum",
+      "category": "technical",
+      "parameters": {"period": 126}
+    },
+    {
+      "signal_id": "sma_200",
+      "canonical_name": "sma",
+      "category": "technical",
+      "parameters": {"period": 200}
+    }
+  ],
+  "entry_rules": {
+    "condition_type": "group",
+    "operator": "all",
+    "conditions": [
+      {
+        "condition_type": "signal_value",
+        "signal_id": "momentum_126",
+        "operator": "greater_than",
+        "value": 0.0
+      },
+      {
+        "condition_type": "signal_value",
+        "signal_id": "sma_200",
+        "operator": "greater_than",
+        "value": 0.0
+      }
+    ]
+  },
+  "exit_rules": {
+    "condition_type": "group",
+    "operator": "any",
+    "conditions": [
+      {
+        "condition_type": "signal_value",
+        "signal_id": "momentum_126",
+        "operator": "less_than_or_equal",
+        "value": 0.0
+      },
+      {
+        "condition_type": "holding_period",
+        "operator": "greater_than_or_equal",
+        "bars": 63
+      }
+    ]
+  },
+  "portfolio_rules": {
+    "weighting_method": "equal",
+    "maximum_positions": 20,
+    "maximum_position_weight": 0.05,
+    "cash_buffer": 0.02,
+    "gross_exposure": 0.98,
+    "net_exposure": 0.98
+  },
+  "risk_rules": {
+    "stop_loss": 0.15,
+    "take_profit": null,
+    "maximum_holding_period": 126,
+    "maximum_portfolio_drawdown": 0.25,
+    "per_position_risk_limit": 0.02
+  },
+  "execution_rules": {
+    "bar_frequency": "daily",
+    "rebalance_frequency": "monthly",
+    "signal_delay_bars": 1,
+    "commission_basis_points": 1.0,
+    "slippage_basis_points": 5.0,
+    "minimum_trade_value": 1000.0
+  }
+}
